@@ -1,23 +1,19 @@
 class Solution {
 public:
     int climbStairs(int n) {
-        vector<vector<int>> dp(n+1,vector<int>(2,0));
-        if (n >= 1) {
-            dp[1][0] = 1;  
-            dp[1][1] = 0;  
+        if(n<=2){
+            return n;
         }
-
-        if (n >= 2) {
-            dp[2][0] = 1; 
-            dp[2][1] = 1; 
-        }
-        for (int i = 3; i <= n; i++) {
-            dp[i][0] = dp[i - 1][0] + dp[i - 1][1];
-
-            dp[i][1] = dp[i - 2][0] + dp[i - 2][1];
-        }
-
-        return dp[n][0] + dp[n][1];
-
+        vector<int> dp(100,-1);
+        auto solve=[&](auto&& self,int n, vector<int> &dp)->int{
+            if(n<=2){
+                return n;
+            }
+            if(dp[n]!=-1){
+                return dp[n];
+            }
+            return dp[n]=self(self,n-1,dp)+self(self,n-2,dp);
+        };
+        return solve(solve,n,dp);
     }
 };
