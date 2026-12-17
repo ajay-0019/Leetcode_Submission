@@ -11,26 +11,23 @@
  */
 class Solution {
 public:
-    void dfs(TreeNode* root,vector<string> &ans, string temp){
-        if(!root){
+    void solve(TreeNode* root , vector<string> &str,string s){
+        if(root==nullptr){
             return;
         }
-        temp+=to_string(root->val);
-        if(!root->left && !root->right){
-            ans.push_back(temp);
+        s += to_string(root->val);
+        if(root->left==nullptr && root->right==nullptr){
+            str.push_back(s);
             return;
         }
-        temp+="->";
-        dfs(root->left,ans,temp);
-        dfs(root->right,ans,temp);
+        s+="->";
+        solve(root->left,str,s);
+        solve(root->right,str,s);
     }
     vector<string> binaryTreePaths(TreeNode* root) {
-        if(root==nullptr){
-            return {};
-        }
         vector<string> ans;
-        string temp="";
-        dfs(root,ans,temp);
+        string s="";
+        solve(root,ans,s);
         return ans;
     }
 };
