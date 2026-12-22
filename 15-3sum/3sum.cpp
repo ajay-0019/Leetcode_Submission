@@ -4,7 +4,8 @@ public:
         int n=nums.size();
         set<vector<int>> ans;
         sort(nums.begin(),nums.end());
-        for(int i=0;i<n;i++){
+        for(int i=0;i<n-2;i++){
+            if(nums[i] > 0) break;
             int target=-nums[i];
             int left=i+1;
             int right=n-1;
