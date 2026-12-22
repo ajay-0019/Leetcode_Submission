@@ -4,16 +4,17 @@ public:
         int n=height.size();
         int left=0;
         int right=n-1;
-        int ans=0;
-        while(right>=left){
-            int water=min(height[left],height[right])*(right-left);
-            ans=max(ans,water);
-            if(height[right]>height[left]){
+        int area=0;
+        while(right>left){
+            if((right-left)*min(height[left],height[right])>area){
+                area=(right-left)*min(height[left],height[right]);
+            }
+            if(height[left]<height[right]){
                 left++;
             }else{
                 right--;
             }
         }
-        return ans;
+        return area;
     }
 };
