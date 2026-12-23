@@ -10,7 +10,7 @@ public:
         while(right<n){
             mp[s[right]]++;
             maxfreq=max(maxfreq,mp[s[right]]);
-            while(right-left+1-maxfreq>k){
+            if(right-left+1-maxfreq>k){
                 mp[s[left]]--;
                 left++;
             }
