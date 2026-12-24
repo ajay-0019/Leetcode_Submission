@@ -1,30 +1,36 @@
 class Solution {
 public:
-    bool canFinish(int numCourses, vector<vector<int>>& prerequisites) {
-        vector<vector<int>> graph(numCourses);
-        vector<int> indegree(numCourses,0);
-        for(auto course:prerequisites){
-            graph[course[1]].push_back(course[0]);
-            indegree[course[0]]++;
-        }
-        queue<int> q;
-        for(int i=0;i<numCourses;i++){
-            if(indegree[i]==0){
-                q.push(i);
+    bool dfs(int node,vector<vector<int>> &adj,vector<bool> &visited,vector<bool> &dfsvis){
+        visited[node]=true;
+        dfsvis[node]=true;
+        for(auto neighbor:adj[node]){
+            if(!visited[neighbor]){
+                if(dfs(neighbor,adj,visited,dfsvis)){
+                    return true;
+                }
+            }else if(dfsvis[neighbor]){
+                return true;
             }
         }
-        int ans=0;
-        while(!q.empty()){
-            int front=q.front();
-            q.pop();
-            ans++;
-            for(auto neighbor:graph[front]){
-                indegree[neighbor]--;
-                if(indegree[neighbor]==0){
-                    q.push(neighbor);
+        dfsvis[node]=false;
+        return false;
+    }
+    bool canFinish(int numCourses, vector<vector<int>>& prerequisites) {
+        vector<vector<int>> adj(numCourses);
+        for(auto edge:prerequisites){
+            int u=edge[0];
+            int v=edge[1];
+            adj[v].push_back(u);
+        }
+        vector<bool> visited(numCourses);
+        vector<bool> dfsvis(numCourses);
+        for(int i=0;i<numCourses;i++){
+            if(!visited[i]){
+                if(dfs(i,adj,visited,dfsvis)){
+                    return false;
                 }
             }
         }
-        return ans==numCourses;
+        return true;
     }
 };
