@@ -2,25 +2,22 @@ class Solution {
 public:
     bool canVisitAllRooms(vector<vector<int>>& rooms) {
         int n=rooms.size();
-        vector<bool> visited(n,false);
+        int total=0;
         queue<int> q;
         q.push(0);
+        vector<bool> visited(n);
         visited[0]=true;
         while(!q.empty()){
-            int frontnode=q.front();
+            int room=q.front();
+            total++;
             q.pop();
-            for(auto x:rooms[frontnode]){
-                if(!visited[x]){
-                    visited[x]=true;
-                    q.push(x);
+            for(int neighbor:rooms[room]){
+                if(!visited[neighbor]){
+                    visited[neighbor]=true;
+                    q.push(neighbor);
                 }
             }
         }
-        for(auto x:visited){
-            if(!x){
-                return false;
-            }
-        }
-        return true;
+        return total==n;
     }
 };
