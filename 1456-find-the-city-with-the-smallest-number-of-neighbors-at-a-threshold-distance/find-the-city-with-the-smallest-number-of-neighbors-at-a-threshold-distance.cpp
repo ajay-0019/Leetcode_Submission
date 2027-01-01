@@ -27,11 +27,12 @@ public:
                     }
                 }
             }
-            for(int i=0;i<n;i++){
-                if(dist[i]!=INT_MAX){
+            for (int j = 0; j < n; j++) {
+                if (i != j && dist[j] != INT_MAX) {
                     count[i]++;
                 }
             }
+
         }
         int mini=INT_MAX;
         int ans=-1;
